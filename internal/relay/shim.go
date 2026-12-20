@@ -16,7 +16,7 @@ const maxDatagram = 1500
 
 const (
 	// Ceiling on concurrent client tunnels (one loopback socket + goroutine
-	// each), sized well above a household's connected devices.
+	// each), sized well above a small group's connected devices.
 	maxTunnels = 256
 	// A tunnel idle this long is closed; a live one refreshes well within it
 	// via WireGuard keepalives, and a closed one re-establishes on next use.

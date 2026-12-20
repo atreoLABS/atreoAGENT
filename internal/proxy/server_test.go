@@ -376,7 +376,7 @@ func TestServeHTTP_HTMLErrorNegotiation(t *testing.T) {
 }
 
 // The upstream-down 502 page must never leak the backend address or the raw
-// dial error to a family member's browser.
+// dial error to a member's browser.
 func TestServeHTTP_ErrorPage_NoInternalLeakage(t *testing.T) {
 	// A listener opened then immediately closed guarantees connection-refused
 	// without depending on a port staying free.

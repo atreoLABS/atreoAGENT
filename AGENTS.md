@@ -6,7 +6,7 @@ atreoAGENT is the open-source component of [atreoLINK](https://atreolink.com). W
 
 ## What this is
 
-Go daemon that runs on the user's server in Docker. Terminates WireGuard, enforces per-app ACLs, encrypts push notifications (sealed-box, addressed to the recipient member's identity pubkey), runs an SMTP-to-push gateway for self-hosted apps that emit email alerts, and maintains a WebSocket control channel to atreoLINK. Trusted by the server owner and family members (subject to ACL). The wire to atreoLINK is treated as untrusted for crypto decisions — every state-changing message is verified against a key the agent or a client (mobile / TV / browser) pinned at pair time.
+Go daemon that runs on the user's server in Docker. Terminates WireGuard, enforces per-app ACLs, encrypts push notifications (sealed-box, addressed to the recipient member's identity pubkey), runs an SMTP-to-push gateway for self-hosted apps that emit email alerts, and maintains a WebSocket control channel to atreoLINK. Trusted by the server owner and invited members (subject to ACL). The wire to atreoLINK is treated as untrusted for crypto decisions — every state-changing message is verified against a key the agent or a client (mobile / TV / browser) pinned at pair time.
 
 ## Commands
 

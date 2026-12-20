@@ -3,19 +3,19 @@
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![CI](https://github.com/atreoLABS/atreoAGENT/actions/workflows/ci.yml/badge.svg)](https://github.com/atreoLABS/atreoAGENT/actions/workflows/ci.yml)
 
-**Your home server, everywhere.**
+**The easy way to share your self-hosted apps.**
 
-atreoAGENT runs on your home server and pairs it with [atreoLINK](https://atreolink.com) so you and your family can reach the apps you self-host, like Jellyfin, Immich or Home Assistant, from anywhere.
+atreoAGENT runs on your server and pairs it with [atreoLINK](https://atreolink.com) so you and the people you invite can reach the apps you self-host, like Jellyfin, Immich or Home Assistant, from anywhere.
 
 ## What it does
 
-- **Encrypted tunnel.** Family members reach your apps over WireGuard, peer-to-peer.
+- **Encrypted tunnel.** Invited members reach your apps over WireGuard, peer-to-peer.
 - **Automatic port mapping.** UPnP, NAT-PMP and PCP (IPv4 and IPv6) open the path for direct connections, so there's no manual port forwarding to set up.
-- **Per-member app access.** Give one family member Jellyfin and Immich, give another only Home Assistant. The agent enforces it at the proxy.
+- **Per-member app access.** Give one member Jellyfin and Immich, give another only Home Assistant. The agent enforces it at the proxy.
 - **Auto TLS.** Every server gets a free atreoLINK subdomain with a Let's Encrypt certificate, obtained and renewed automatically. Custom domains are supported too.
-- **End-to-end encrypted notifications.** Server-side alerts such as a doorbell ring, a backup completing, a new photo, a password reset or a sharing invite become sealed-box-encrypted push notifications addressed to specific family members. atreoLINK relays the ciphertext and only the recipient can decrypt it.
+- **End-to-end encrypted notifications.** Server-side alerts such as a doorbell ring, a backup completing, a new photo, a password reset or a sharing invite become sealed-box-encrypted push notifications addressed to specific members. atreoLINK relays the ciphertext and only the recipient can decrypt it.
 - **SMTP gateway** *(optional)*. Self-hosted apps that send email alerts can route them through the agent as encrypted push notifications, with no external mail server needed.
-- **Family invites with cryptographic identity pinning.** Once a family member accepts an invite, the agent verifies every later message they send against the identity key they pinned at pair time.
+- **Invites with cryptographic identity pinning.** Once someone accepts an invite, the agent verifies every later message they send against the identity key they pinned at pair time.
 
 Your app traffic is end-to-end encrypted over WireGuard; atreoLINK cannot read its contents. It coordinates pairing, relays signed control messages, holds minimal coordination metadata (which apps each member may reach), not traffic contents, and stores opaque encrypted notification ciphertexts. The agent and clients (mobile, TV, browser) pin each other's identity keys at pair time and verify everything against them.
 
@@ -50,7 +50,7 @@ Full installation guide, configuration reference, troubleshooting and the securi
 
 ## SMTP gateway
 
-The agent ships an optional SMTP-to-push gateway on port `2525` (set `smtp.enabled: true`). Point a self-hosted app's email-alert settings at the agent and every message becomes an end-to-end-encrypted push notification, routed to the right family member by `RCPT TO`. Connections authenticate with SMTP AUTH PLAIN/LOGIN using the notify API key as the password, and STARTTLS is available on the same port with `smtp.tls_enabled: true`.
+The agent ships an optional SMTP-to-push gateway on port `2525` (set `smtp.enabled: true`). Point a self-hosted app's email-alert settings at the agent and every message becomes an end-to-end-encrypted push notification, routed to the right member by `RCPT TO`. Connections authenticate with SMTP AUTH PLAIN/LOGIN using the notify API key as the password, and STARTTLS is available on the same port with `smtp.tls_enabled: true`.
 
 Full configuration reference: **[docs.atreolink.com](https://docs.atreolink.com)**.
 

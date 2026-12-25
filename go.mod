@@ -4,12 +4,12 @@ go 1.27.0
 
 require (
 	filippo.io/edwards25519 v1.2.0
-	github.com/coder/websocket v1.8.16
+	github.com/coder/websocket v1.8.17
 	github.com/emersion/go-sasl v0.0.0-20241020182733-b788ff22d5a6
 	github.com/emersion/go-smtp v0.26.0
 	github.com/go-acme/lego/v4 v4.35.2
 	github.com/huin/goupnp v1.3.1
-	github.com/jackpal/go-nat-pmp v1.1.0
+	github.com/jackpal/go-nat-pmp v1.1.1
 	github.com/jhillyerd/enmime/v2 v2.5.0
 	golang.org/x/crypto v0.62.0
 	golang.org/x/sys v0.51.0
